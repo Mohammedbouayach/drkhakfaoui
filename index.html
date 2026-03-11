@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cabinet Médical Dr. Khalfaoui Youness — Taourirt</title>
+  <meta name="description" content="Cabinet médical moderne à Taourirt. Consultations, soins infirmiers, oxygénothérapie et bien plus. Ouvert 7j/7.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES & RESET
+    ============================================================ */
+    :root {
+      --c-teal:        #0a7c6e;
+      --c-teal-light:  #0fa089;
+      --c-teal-pale:   #e6f4f2;
+      --c-teal-ultra:  #f0faf8;
+      --c-navy:        #0d2a3a;
+      --c-navy-mid:    #1a3d50;
+      --c-gold:        #c8a96e;
+      --c-gold-light:  #e8c98c;
+      --c-white:       #ffffff;
+      --c-off:         #f8fafa;
+      --c-text:        #1e3340;
+      --c-muted:       #607080;
+      --c-border:      rgba(10,124,110,0.12);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      --r-card:  16px;
+      --r-pill:  999px;
+      --shadow-sm:  0 2px 12px rgba(10,124,110,0.08);
+      --shadow-md:  0 8px 32px rgba(10,124,110,0.12);
+      --shadow-lg:  0 20px 60px rgba(10,60,80,0.14);
+      --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--c-text);
+      background: var(--c-white);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    img { max-width:100%; display:block; }
+    a   { text-decoration: none; color: inherit; }
+    ul  { list-style: none; }
+
+    /* ============================================================
+       LOADING SCREEN
+    ============================================================ */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--c-navy);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #loader.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+
+    .loader-inner {
+      text-align: center;
+    }
+    .loader-cross {
+      width: 52px; height: 52px;
+      position: relative; margin: 0 auto 20px;
+    }
+    .loader-cross::before,
+    .loader-cross::after {
+      content: '';
+      position: absolute;
+      background: var(--c-gold);
+      border-radius: 4px;
+      animation: crossPulse 1.2s ease-in-out infinite alternate;
+    }
+    .loader-cross::before { width: 8px; height: 52px; left:22px; top:0; }
+    .loader-cross::after  { width: 52px; height: 8px; left:0; top:22px; }
+    @keyframes crossPulse {
+      from { opacity:.4; transform: scale(0.9); }
+      to   { opacity:1;  transform: scale(1);   }
+    }
+    .loader-text {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.15em;
+    }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container {
+      width: 100%; max-width: 1200px;
+      margin: 0 auto; padding: 0 24px;
+    }
+    .section-pad { padding: 96px 0; }
+    .section-pad-sm { padding: 72px 0; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-teal);
+      background: var(--c-teal-pale);
+      padding: 6px 14px; border-radius: var(--r-pill);
+      margin-bottom: 16px;
+    }
+    .badge i { font-size: 0.65rem; }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--c-navy);
+      margin-bottom: 16px;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--c-teal);
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--c-muted);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+      padding: 14px 28px; border-radius: var(--r-pill);
+      border: none; cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+    }
+    .btn-primary {
+      background: var(--c-teal); color: #fff;
+      box-shadow: 0 4px 20px rgba(10,124,110,0.30);
+    }
+    .btn-primary:hover {
+      background: var(--c-teal-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(10,124,110,0.38);
+    }
+    .btn-outline {
+      background: transparent; color: var(--c-teal);
+      border: 2px solid var(--c-teal);
+    }
+    .btn-outline:hover {
+      background: var(--c-teal); color: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12); color: #fff;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.22);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(16px) saturate(180%);
+      padding: 12px 0;
+      box-shadow: 0 2px 24px rgba(10,60,80,0.08);
+    }
+
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-logo-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--c-teal), var(--c-teal-light));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.1rem;
+      box-shadow: 0 4px 14px rgba(10,124,110,0.3);
+    }
+    .nav-logo-text { line-height: 1.2; }
+    .nav-logo-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--c-navy);
+    }
+    #navbar:not(.scrolled) .nav-logo-title { color: #fff; }
+    .nav-logo-sub {
+      font-size: 0.7rem; color: var(--c-muted);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    #navbar:not(.scrolled) .nav-logo-sub { color: rgba(255,255,255,0.7); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 4px;
+    }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: var(--transition);
+      color: rgba(255,255,255,0.88);
+    }
+    #navbar.scrolled .nav-links a { color: var(--c-text); }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--c-teal-pale); color: var(--c-teal);
+    }
+    #navbar:not(.scrolled) .nav-links a:hover {
+      background: rgba(255,255,255,0.15); color: #fff;
+    }
+
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+
+    .nav-phone {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 600;
+      color: rgba(255,255,255,0.9);
+    }
+    #navbar.scrolled .nav-phone { color: var(--c-teal); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: #fff; border-radius: 2px;
+      transition: var(--transition);
+    }
+    #navbar.scrolled .hamburger span { background: var(--c-navy); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none; position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--c-navy);
+      z-index: 999; padding: 100px 32px 40px;
+      flex-direction: column;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 600;
+      color: #fff; padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--c-gold); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--c-navy) 0%, #0d3d4f 40%, #0a5c52 100%);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+
+    /* Animated background elements */
+    .hero-bg-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.04);
+      animation: ringPulse 8s ease-in-out infinite;
+    }
+    .hero-bg-ring:nth-child(1) { width:600px;height:600px; right:-200px; top:-100px; animation-delay:0s; }
+    .hero-bg-ring:nth-child(2) { width:900px;height:900px; right:-400px; top:-300px; animation-delay:2s; }
+    .hero-bg-ring:nth-child(3) { width:400px;height:400px; left:-100px; bottom:-100px; animation-delay:4s; }
+    @keyframes ringPulse {
+      0%,100% { transform: scale(1); opacity:.6; }
+      50%      { transform: scale(1.05); opacity:1; }
+    }
+
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      position: relative; z-index: 2;
+      padding: 120px 0 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(200,169,110,0.15);
+      border: 1px solid rgba(200,169,110,0.3);
+      color: var(--c-gold-light);
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 8px 16px; border-radius: var(--r-pill);
+      margin-bottom: 24px;
+    }
+    .hero-badge span { width:6px;height:6px;background:var(--c-gold);border-radius:50%;animation:blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 300; line-height: 1.1;
+      color: #fff; margin-bottom: 20px;
+    }
+    .hero-title strong {
+      font-weight: 600; display: block;
+      background: linear-gradient(90deg, #fff 0%, var(--c-gold-light) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem; line-height: 1.8;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 36px; max-width: 440px;
+    }
+
+    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 600;
+      color: var(--c-gold-light); line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.78rem; color: rgba(255,255,255,0.5);
+      margin-top: 4px; text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Doctor image side */
+    .hero-image-wrap {
+      position: relative; display: flex;
+      align-items: flex-end; justify-content: center;
+    }
+    .hero-image-card {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 440px;
+    }
+    .hero-image-bg {
+      position: absolute;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(10,160,137,0.18) 0%, transparent 70%);
+      border-radius: 50%; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero-img-frame {
+      position: relative; z-index: 1;
+      border-radius: 200px 200px 120px 120px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+    }
+    .hero-img-frame img {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover; object-position: top center;
+    }
+    /* Doctor placeholder when no real photo */
+    .doctor-placeholder {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(180deg, rgba(10,124,110,0.2) 0%, rgba(10,60,80,0.4) 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+    }
+    .doctor-placeholder i { font-size: 5rem; color: rgba(255,255,255,0.2); }
+    .doctor-placeholder p { color: rgba(255,255,255,0.3); font-size: 0.85rem; }
+
+    /* floating info chips */
+    .hero-chip {
+      position: absolute; z-index: 3;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      display: flex; align-items: center; gap: 10px;
+      animation: chipFloat 4s ease-in-out infinite;
+    }
+    .hero-chip:nth-child(3) { bottom: 60px; left: -20px; animation-delay: 0s; }
+    .hero-chip:nth-child(4) { top: 80px; right: -20px; animation-delay: 2s; }
+    @keyframes chipFloat {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    .chip-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--c-teal), var(--c-teal-light));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 0.85rem;
+    }
+    .chip-label { font-size: 0.7rem; color: var(--c-muted); }
+    .chip-value { font-size: 0.85rem; font-weight: 700; color: var(--c-navy); line-height:1.2; }
+
+    /* ============================================================
+       SERVICES SECTION
+    ============================================================ */
+    #services { background: var(--c-off); }
+
+    .services-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between; gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--c-white);
+      border-radius: var(--r-card);
+      padding: 32px;
+      border: 1px solid var(--c-border);
+      transition: var(--transition);
+      position: relative; overflow: hidden;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--c-teal), var(--c-teal-light));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .svc-icon-wrap {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: var(--c-teal-pale);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-teal); font-size: 1.4rem;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+    .service-card:hover .svc-icon-wrap {
+      background: linear-gradient(135deg, var(--c-teal), var(--c-teal-light));
+      color: #fff;
+      transform: rotate(-5deg) scale(1.05);
+    }
+
+    .svc-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--c-navy); margin-bottom: 8px;
+    }
+    .svc-desc { font-size: 0.9rem; color: var(--c-muted); line-height: 1.7; }
+    .svc-arrow {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.8rem; font-weight: 600; color: var(--c-teal);
+      margin-top: 16px; opacity: 0; transform: translateX(-6px);
+      transition: var(--transition);
+    }
+    .service-card:hover .svc-arrow { opacity: 1; transform: translateX(0); }
+
+    /* Featured card */
+    .service-card.featured {
+      background: linear-gradient(135deg, var(--c-navy), var(--c-navy-mid));
+      border-color: rgba(255,255,255,0.06);
+    }
+    .service-card.featured .svc-icon-wrap {
+      background: rgba(255,255,255,0.08); color: var(--c-gold-light);
+    }
+    .service-card.featured .svc-title { color: #fff; }
+    .service-card.featured .svc-desc { color: rgba(255,255,255,0.55); }
+    .service-card.featured .svc-arrow { color: var(--c-gold-light); }
+    .service-card.featured:hover .svc-icon-wrap {
+      background: var(--c-gold);
+    }
+
+    /* ============================================================
+       HOURS SECTION
+    ============================================================ */
+    #hours {
+      background: linear-gradient(135deg, var(--c-navy) 0%, #0a4a55 100%);
+      position: relative; overflow: hidden;
+    }
+    #hours::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(10,160,137,0.12) 0%, transparent 60%);
+      border-radius: 50%; top: -200px; right: -200px; pointer-events: none;
+    }
+
+    .hours-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center; position: relative; z-index: 1;
+    }
+
+    .hours-left .section-title { color: #fff; }
+    .hours-left .section-subtitle { color: rgba(255,255,255,0.6); }
+
+    .hours-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px; padding: 40px;
+    }
+
+    .hours-status {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 24px;
+    }
+    .status-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.2);
+      animation: statusPulse 2s infinite;
+    }
+    @keyframes statusPulse {
+      0%,100% { box-shadow: 0 0 0 4px rgba(34,197,94,0.2); }
+      50%      { box-shadow: 0 0 0 8px rgba(34,197,94,0.05); }
+    }
+    .status-text { font-size: 0.85rem; font-weight: 600; color: #22c55e; }
+
+    .hours-big {
+      font-family: var(--font-display);
+      font-size: 3.5rem; font-weight: 600;
+      color: #fff; line-height: 1; margin-bottom: 8px;
+    }
+    .hours-big span { color: var(--c-gold-light); }
+    .hours-note { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 32px; }
+
+    .hours-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 24px 0; }
+
+    .hours-phone {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hours-phone-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--c-teal), var(--c-teal-light));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.1rem;
+      box-shadow: 0 4px 16px rgba(10,124,110,0.4);
+    }
+    .hours-phone-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+    .hours-phone-num { font-size: 1.1rem; font-weight: 700; color: #fff; }
+
+    .hours-info-box {
+      background: rgba(200,169,110,0.1);
+      border: 1px solid rgba(200,169,110,0.2);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 20px;
+    }
+    .hours-info-box i { color: var(--c-gold-light); font-size: 0.9rem; flex-shrink:0; }
+    .hours-info-box p { font-size: 0.82rem; color: rgba(255,255,255,0.55); }
+
+    /* ============================================================
+       PHILOSOPHY SECTION
+    ============================================================ */
+    #philosophy { background: var(--c-white); }
+
+    .phil-inner {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 80px; align-items: center;
+    }
+
+    .phil-image-stack {
+      position: relative; min-height: 500px;
+    }
+    .phil-img-main {
+      width: 80%; border-radius: 24px;
+      overflow: hidden; position: relative; z-index: 2;
+      box-shadow: var(--shadow-lg);
+    }
+    .phil-img-main img, .phil-img-acc img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+    }
+    .phil-img-acc {
+      width: 55%; border-radius: 20px;
+      overflow: hidden; position: absolute;
+      bottom: 0; right: 0; z-index: 3;
+      box-shadow: var(--shadow-md);
+      border: 4px solid var(--c-white);
+    }
+    .phil-img-placeholder {
+      width: 100%; aspect-ratio: 4/5;
+      background: var(--c-teal-pale);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .phil-img-placeholder i { font-size: 3rem; color: var(--c-teal); opacity: 0.3; }
+    .phil-accent-circle {
+      position: absolute; width: 200px; height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--c-teal-pale), transparent);
+      top: -30px; left: -30px; z-index: 1;
+    }
+
+    .phil-values { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+
+    .phil-value-item {
+      display: flex; gap: 16px;
+      padding: 20px;
+      border-radius: 14px;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+    .phil-value-item:hover {
+      background: var(--c-teal-ultra);
+      border-color: var(--c-border);
+    }
+    .phil-value-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--c-teal-pale);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-teal); font-size: 1rem;
+      transition: var(--transition);
+    }
+    .phil-value-item:hover .phil-value-icon {
+      background: var(--c-teal); color: #fff;
+    }
+    .phil-value-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--c-navy); margin-bottom: 4px;
+    }
+    .phil-value-desc { font-size: 0.88rem; color: var(--c-muted); line-height: 1.65; }
+
+    .phil-quote {
+      margin-top: 40px; padding: 28px;
+      background: linear-gradient(135deg, var(--c-navy), var(--c-navy-mid));
+      border-radius: 20px;
+      font-family: var(--font-display);
+      font-size: 1.3rem; font-style: italic;
+      color: rgba(255,255,255,0.9); line-height: 1.6;
+    }
+    .phil-quote::before {
+      content: '"';
+      font-size: 3rem; color: var(--c-gold);
+      line-height: 1; display: block; margin-bottom: -10px;
+    }
+    .phil-quote-author {
+      margin-top: 12px; font-size: 0.82rem;
+      font-style: normal; font-weight: 600;
+      color: var(--c-gold-light); letter-spacing: 0.08em;
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact { background: var(--c-off); }
+
+    .contact-inner {
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+    }
+
+    /* Form */
+    .contact-form-card {
+      background: var(--c-white);
+      border-radius: 24px; padding: 44px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--c-border);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label {
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--c-navy); letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: var(--font-body);
+      font-size: 0.93rem; color: var(--c-text);
+      background: var(--c-off);
+      border: 2px solid transparent;
+      border-radius: 12px; padding: 13px 16px;
+      transition: var(--transition); resize: none; outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--c-teal);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(10,124,110,0.08);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #a0b0bb; }
+
+    .form-submit-row {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 16px;
+      margin-top: 8px;
+    }
+    .form-note { font-size: 0.78rem; color: var(--c-muted); }
+    .btn-submit {
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--c-teal), var(--c-teal-light));
+      color: #fff; border: none;
+      font-family: var(--font-body); font-size: 0.93rem; font-weight: 600;
+      padding: 14px 28px; border-radius: var(--r-pill);
+      cursor: pointer; transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(10,124,110,0.3);
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(10,124,110,0.4);
+    }
+
+    /* Contact info side */
+    .contact-info-wrap { display: flex; flex-direction: column; gap: 24px; }
+
+    .contact-info-card {
+      background: var(--c-white);
+      border-radius: 20px; padding: 28px;
+      border: 1px solid var(--c-border);
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: var(--transition);
+    }
+    .contact-info-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--c-teal);
+      transform: translateX(4px);
+    }
+    .ci-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: 14px;
+      background: var(--c-teal-pale); color: var(--c-teal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .ci-label { font-size: 0.72rem; color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .ci-value { font-size: 0.95rem; font-weight: 600; color: var(--c-navy); }
+    .ci-sub { font-size: 0.82rem; color: var(--c-muted); margin-top: 2px; }
+
+    .map-card {
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--c-border);
+      height: 220px;
+    }
+    .map-card iframe { width:100%; height:100%; border:none; }
+    .map-placeholder {
+      width:100%; height:100%;
+      background: var(--c-teal-pale);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 8px;
+    }
+    .map-placeholder i { font-size: 2rem; color: var(--c-teal); opacity: 0.5; }
+    .map-placeholder p { font-size: 0.85rem; color: var(--c-muted); text-align: center; padding: 0 20px; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer {
+      background: var(--c-navy);
+      padding: 60px 0 28px;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+
+    .footer-brand-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--c-teal), var(--c-teal-light));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.2rem; margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(10,124,110,0.4);
+    }
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem; font-weight: 600; color: #fff;
+      margin-bottom: 4px;
+    }
+    .footer-brand-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+    .footer-brand-desc { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.75; }
+
+    .footer-socials { display: flex; gap: 10px; margin-top: 24px; }
+    .footer-social-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .footer-social-btn:hover {
+      background: var(--c-teal); color: #fff;
+      border-color: var(--c-teal);
+    }
+
+    .footer-col-title {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 20px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 0.88rem; color: rgba(255,255,255,0.55);
+      transition: var(--transition);
+    }
+    .footer-links a:hover { color: var(--c-teal-light); padding-left: 4px; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a { font-size: 0.8rem; color: rgba(255,255,255,0.3); transition: var(--transition); }
+    .footer-legal a:hover { color: var(--c-teal-light); }
+
+    /* ============================================================
+       SCROLL TO TOP
+    ============================================================ */
+    #scrollTop {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 46px; height: 46px; border-radius: 14px;
+      background: var(--c-teal); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; border: none;
+      box-shadow: 0 4px 20px rgba(10,124,110,0.4);
+      transition: var(--transition); z-index: 100;
+      opacity: 0; pointer-events: none; transform: translateY(10px);
+    }
+    #scrollTop.visible { opacity: 1; pointer-events: all; transform: translateY(0); }
+    #scrollTop:hover { background: var(--c-teal-light); transform: translateY(-3px); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .hero-inner       { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc        { max-width: 100%; }
+      .hero-actions     { justify-content: center; }
+      .hero-stats       { justify-content: center; }
+      .hero-image-wrap  { display: none; }
+      .hours-inner      { grid-template-columns: 1fr; gap: 40px; }
+      .phil-inner       { grid-template-columns: 1fr; }
+      .phil-image-stack { display: none; }
+      .contact-inner    { grid-template-columns: 1fr; }
+      .footer-inner     { grid-template-columns: 1fr 1fr; }
+      .services-header  { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 768px) {
+      .section-pad { padding: 64px 0; }
+      .nav-links, .nav-phone, .nav-cta .btn { display: none; }
+      .hamburger { display: flex; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .contact-form-card { padding: 28px 20px; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .form-submit-row { flex-direction: column; align-items: stretch; }
+    }
+
+    /* ============================================================
+       AOS OVERRIDES
+    ============================================================ */
+    [data-aos] { pointer-events: none; }
+    [data-aos].aos-animate { pointer-events: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       LOADER
+  ============================================================ -->
+  <div id="loader">
+    <div class="loader-inner">
+    <i class="fa-solid fa-staff-snake" style="font-size: 35px; color: white;"></i>
+      <p class="loader-text">Cabinet Médical Dr. Khalfaoui</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MOBILE MENU
+  ============================================================ -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#hero"        onclick="closeMobile()">Accueil</a>
+    <a href="#services"    onclick="closeMobile()">Services</a>
+    <a href="#hours"       onclick="closeMobile()">Horaires</a>
+    <a href="#philosophy"  onclick="closeMobile()">Philosophie</a>
+    <a href="#contact"     onclick="closeMobile()">Contact</a>
+    <div style="margin-top:32px;">
+      <a href="tel:+212629433121" class="btn btn-primary" style="font-size:1rem;padding:16px 28px;">
+        <i class="fa-solid fa-phone"></i> +212 629 433 121
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <div class="nav-logo-icon"><i class="fa-solid fa-staff-snake"></i></div>
+          <div class="nav-logo-text">
+            <div class="nav-logo-title">Dr. Khalfaoui Youness</div>
+            <div class="nav-logo-sub">Médecin Généraliste · Taourirt</div>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#hero">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#hours">Horaires</a></li>
+          <li><a href="#philosophy">Philosophie</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="tel:+212629433121" class="nav-phone">
+            <i class="fa-solid fa-phone-flip"></i> +212 629 433 121
+          </a>
+          <a href="#contact" class="btn btn-primary" style="padding:10px 20px;font-size:0.85rem;">
+            <i class="fa-regular fa-calendar-check"></i> Rendez-vous
+          </a>
+        </div>
+
+        <button class="hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg-ring"></div>
+    <div class="hero-bg-ring"></div>
+    <div class="hero-bg-ring"></div>
+    <div class="hero-grid-bg"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Left: Copy -->
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span></span> Cabinet ouvert 7 jours / 7
+          </div>
+
+          <h1 class="hero-title">
+            Votre santé,<br>
+            <strong>Notre priorité absolue</strong>
+          </h1>
+
+          <p class="hero-desc">
+            Cabinet Médical Dr. Khalfaoui Youness — médecin généraliste à Taourirt,
+            vous offre des soins de qualité dans un espace de confiance,
+            d'écoute et de respect. Disponible 7j/7, même pour les urgences.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              <i class="fa-regular fa-calendar-check"></i> Prendre Rendez-vous
+            </a>
+            <a href="#services" class="btn btn-ghost">
+              Nos Services <i class="fa-solid fa-arrow-down-long"></i>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-num counter" data-target="7">0</div>
+              <div class="hero-stat-label">Jours / semaine</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num counter" data-target="9">0</div>
+              <div class="hero-stat-label">Spécialités</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num counter" data-target="24">0</div>
+              <div class="hero-stat-label">h/24 urgences</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Doctor visual -->
+        <div class="hero-image-wrap">
+          <div class="hero-image-card">
+            <div class="hero-image-bg"></div>
+            <div class="hero-img-frame">
+              <!-- Replace src with actual doctor photo -->
+              <div class="doctor-placeholder">
+                <img src="/layout/images/FB_IMG_1735298101350.jpg" alt="">
+                <p>Dr. Khalfaoui Youness</p>
+              </div>
+            </div>
+
+            <!-- Floating chips -->
+            <div class="hero-chip">
+              <div class="chip-icon"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <div class="chip-label">Disponibilité</div>
+                <div class="chip-value">7j / 7</div>
+              </div>
+            </div>
+
+            <div class="hero-chip">
+              <div class="chip-icon"><i class="fa-solid fa-shield-heart"></i></div>
+              <div>
+                <div class="chip-label">Cabinet certifié</div>
+                <div class="chip-value">Soins de qualité</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES
+  ============================================================ -->
+  <section id="services" class="section-pad">
+    <div class="container">
+
+      <div class="services-header">
+        <div>
+          <div class="badge"><i class="fa-solid fa-circle-dot"></i> Nos prestations</div>
+          <h2 class="section-title">Services <em>Médicaux</em><br>Complets</h2>
+          <p class="section-subtitle">
+            Une gamme étendue de soins adaptée à vos besoins de santé,
+            dispensée avec professionnalisme et bienveillance.
+          </p>
+        </div>
+        <a href="#contact" class="btn btn-outline" style="white-space:nowrap;flex-shrink:0;">
+          <i class="fa-solid fa-calendar-plus"></i> Prendre RDV
+        </a>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card featured" data-aos="fade-up" data-aos-delay="0">
+          <div class="svc-icon-wrap"><i class="fa-solid fa-house-medical"></i></div>
+          <h3 class="svc-title">Consultation à Domicile</h3>
+          <p class="svc-desc">Examen médical et certificats depuis votre domicile pour votre confort absolu.</p>
+          <div class="svc-arrow">En savoir plus <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="60">
+          <div class="svc-icon-wrap"><i class="fa-solid fa-syringe"></i></div>
+          <h3 class="svc-title">Soins Infirmiers</h3>
+          <p class="svc-desc">Soins professionnels et suivi médical personnalisé assurés avec rigueur.</p>
+          <div class="svc-arrow">En savoir plus <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="120">
+          <div class="svc-icon-wrap"><i class="fa-solid fa-lungs"></i></div>
+          <h3 class="svc-title">Oxygénothérapie</h3>
+          <p class="svc-desc">Traitement par oxygène médical pour les patients qui en ont besoin.</p>
+          <div class="svc-arrow">En savoir plus <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="svc-icon-wrap"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3 class="svc-title">Suivi Maladies Chroniques</h3>
+          <p class="svc-desc">Prise en charge et suivi régulier des pathologies chroniques telles que le diabète et l'hypertension.</p>
+          <div class="svc-arrow">En savoir plus <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="60">
+          <div class="svc-icon-wrap"><i class="fa-solid fa-droplet"></i></div>
+          <h3 class="svc-title">Traitement PRP</h3>
+          <p class="svc-desc">Injection de plasma riche en plaquettes pour le traitement de la dysfonction érectile.</p>
+          <div class="svc-arrow">En savoir plus <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="120">
+          <div class="svc-icon-wrap"><i class="fa-solid fa-ultrasound"></i></div>
+          <h3 class="svc-title">Échographie 3D</h3>
+          <p class="svc-desc">Examen échographique de précision pour évaluer l'activité électrique de votre cœur.</p>
+          <div class="svc-arrow">En savoir plus <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="svc-icon-wrap"><i class="fa-solid fa-wave-square"></i></div>
+          <h3 class="svc-title">Électrocardiogramme</h3>
+          <p class="svc-desc">Examen cardiaque pour tracer l'activité électrique de votre cœur avec précision.</p>
+          <div class="svc-arrow">En savoir plus <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="60">
+          <div class="svc-icon-wrap"><i class="fa-solid fa-car-side"></i></div>
+          <h3 class="svc-title">Visite Permis de Conduire</h3>
+          <p class="svc-desc">Examens médicaux et certificats pour l'obtention ou le renouvellement du permis de conduire.</p>
+          <div class="svc-arrow">En savoir plus <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+
+        <!-- CTA Card -->
+        <div class="service-card" data-aos="fade-up" data-aos-delay="120"
+             style="background:var(--c-teal-ultra); border-color: rgba(10,124,110,0.15);
+                    display:flex;flex-direction:column;justify-content:center;align-items:center;
+                    text-align:center;gap:16px;">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--c-teal-pale);
+                      display:flex;align-items:center;justify-content:center;
+                      color:var(--c-teal);font-size:1.6rem;">
+            <i class="fa-regular fa-calendar-check"></i>
+          </div>
+          <p class="svc-title" style="margin-bottom:4px;">Besoin d'une consultation ?</p>
+          <p class="svc-desc" style="font-size:0.85rem;">Nous vous accueillons sans rendez-vous ou sur réservation.</p>
+          <a href="#contact" class="btn btn-primary" style="margin-top:8px;font-size:0.85rem;padding:12px 22px;">
+            <i class="fa-solid fa-phone"></i> Nous contacter
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOURS
+  ============================================================ -->
+  <section id="hours" class="section-pad">
+    <div class="container">
+      <div class="hours-inner">
+
+        <div class="hours-left" data-aos="fade-right">
+          <div class="badge" style="background:rgba(200,169,110,0.15);color:var(--c-gold-light);">
+            <i class="fa-solid fa-clock"></i> Disponibilité
+          </div>
+          <h2 class="section-title">Horaires<br><em style="color:var(--c-gold-light);">d'Ouverture</em></h2>
+          <p class="section-subtitle" style="color:rgba(255,255,255,0.55);max-width:400px;">
+            Le cabinet est ouvert tous les jours de la semaine, y compris les week-ends
+            et jours fériés, pour répondre à vos besoins de santé sans délai.
+          </p>
+          <div style="margin-top:32px;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;
+                        background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+                        border-radius:12px;">
+              <i class="fa-solid fa-circle-check" style="color:var(--c-teal-light);"></i>
+              <span style="font-size:0.9rem;color:rgba(255,255,255,0.6);">Consultations en cabinet</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;
+                        background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+                        border-radius:12px;">
+              <i class="fa-solid fa-circle-check" style="color:var(--c-teal-light);"></i>
+              <span style="font-size:0.9rem;color:rgba(255,255,255,0.6);">Visites à domicile disponibles</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;
+                        background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+                        border-radius:12px;">
+              <i class="fa-solid fa-circle-check" style="color:var(--c-teal-light);"></i>
+              <span style="font-size:0.9rem;color:rgba(255,255,255,0.6);">Urgences traitées en priorité</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hours-card" data-aos="fade-left">
+          <div class="hours-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Cabinet Ouvert</span>
+          </div>
+
+          <div class="hours-big"><span>7</span> Jours / <span>7</span></div>
+          <p class="hours-note">Disponible pour urgences 24h/24</p>
+
+          <div class="hours-divider"></div>
+
+          <div class="hours-phone">
+            <div class="hours-phone-icon"><i class="fa-solid fa-phone-volume"></i></div>
+            <div>
+              <div class="hours-phone-label">Appelez-nous directement</div>
+              <div class="hours-phone-num">+212 629 433 121</div>
+            </div>
+          </div>
+
+          <div class="hours-info-box">
+            <i class="fa-solid fa-circle-info"></i>
+            <p>Pour votre confort, nous vous recommandons de prendre rendez-vous à l'avance.</p>
+          </div>
+
+          <div style="margin-top:24px;">
+            <a href="tel:+212629433121" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fa-solid fa-phone"></i> Appeler Maintenant
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PHILOSOPHY
+  ============================================================ -->
+  <section id="philosophy" class="section-pad">
+    <div class="container">
+      <div class="phil-inner">
+
+        <!-- Image stack (desktop) -->
+        <div class="phil-image-stack" data-aos="fade-right">
+          <div class="phil-accent-circle"></div>
+          <div class="phil-img-main">
+            <div class="phil-img-placeholder"><i class="fa-solid fa-hospital"></i></div>
+          </div>
+          <div class="phil-img-acc">
+            <div class="phil-img-placeholder" style="aspect-ratio:1/1;">
+              <i class="fa-solid fa-user-doctor"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Text -->
+        <div data-aos="fade-left">
+          <div class="badge"><i class="fa-solid fa-circle-dot"></i> Notre approche</div>
+          <h2 class="section-title">Votre espace de santé,<br><em>portes toujours ouvertes</em></h2>
+          <p class="section-subtitle" style="margin-bottom:32px;">
+            Ma philosophie est simple : les portes restent toujours ouvertes.
+            Chaque patient mérite d'être entendu, respecté, et accompagné — qu'il s'agisse d'une
+            inquiétude grande ou petite.
+          </p>
+
+          <div class="phil-values">
+
+            <div class="phil-value-item" data-aos="fade-up" data-aos-delay="0">
+              <div class="phil-value-icon"><i class="fa-solid fa-door-open"></i></div>
+              <div>
+                <div class="phil-value-title">Une porte ouverte, c'est une disponibilité</div>
+                <p class="phil-value-desc">Je m'efforce de maintenir un accès accessible à tous — consultation en cabinet, téléconsultation, ou conseils ponctuels. Vous n'êtes jamais seul face à vos inquiétudes.</p>
+              </div>
+            </div>
+
+            <div class="phil-value-item" data-aos="fade-up" data-aos-delay="80">
+              <div class="phil-value-icon"><i class="fa-solid fa-handshake"></i></div>
+              <div>
+                <div class="phil-value-title">Un engagement à vous accompagner</div>
+                <p class="phil-value-desc">Que vous veniez pour une prévention simple ou un suivi médical complexe, vous trouverez une attention réelle et un véritable partenariat pour avancer vers votre bien-être.</p>
+              </div>
+            </div>
+
+            <div class="phil-value-item" data-aos="fade-up" data-aos-delay="160">
+              <div class="phil-value-icon"><i class="fa-solid fa-shield-heart"></i></div>
+              <div>
+                <div class="phil-value-title">Un espace sans barrières</div>
+                <p class="phil-value-desc">Vos questions, doutes et besoins sont accueillis avec respect et empathie. Vous êtes au centre de toutes les décisions concernant votre santé.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="phil-quote" data-aos="fade-up" data-aos-delay="200">
+            La santé est une histoire d'échange et de confiance mutuelle. Chez moi, chaque porte ouverte est une promesse d'écoute et de soins adaptés à votre vie et vos besoins.
+            <div class="phil-quote-author">— Dr. Khalfaoui Youness</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact" class="section-pad">
+    <div class="container">
+
+      <div style="text-align:center;margin-bottom:56px;" data-aos="fade-up">
+        <div class="badge"><i class="fa-solid fa-circle-dot"></i> Nous joindre</div>
+        <h2 class="section-title">Contactez-nous &<br><em>Prenez Rendez-vous</em></h2>
+        <p class="section-subtitle" style="margin:0 auto;">
+          Remplissez le formulaire ci-dessous ou appelez-nous directement.
+          Nous vous répondrons dans les plus brefs délais.
+        </p>
+      </div>
+
+      <div class="contact-inner">
+
+        <!-- Form -->
+        <div class="contact-form-card" data-aos="fade-right">
+          <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;
+                     color:var(--c-navy);margin-bottom:8px;">
+            Envoyez un Message
+          </h3>
+          <p style="font-size:0.87rem;color:var(--c-muted);margin-bottom:28px;">
+            Décrivez votre demande et nous vous contacterons rapidement.
+          </p>
+
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Prénom</label>
+                <input type="text" placeholder="Votre prénom" required>
+              </div>
+              <div class="form-group">
+                <label>Nom</label>
+                <input type="text" placeholder="Votre nom" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="votre@email.com">
+            </div>
+
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input type="tel" placeholder="+212 6XX XXX XXX" required>
+            </div>
+
+            <div class="form-group">
+              <label>Motif de la consultation</label>
+              <select>
+                <option value="" disabled selected>Choisissez un motif</option>
+                <option>Consultation générale</option>
+                <option>Soins infirmiers</option>
+                <option>Oxygénothérapie</option>
+                <option>Traitement PRP</option>
+                <option>Suivi maladie chronique</option>
+                <option>Électrocardiogramme</option>
+                <option>Visite permis de conduire</option>
+                <option>Urgence</option>
+                <option>Autre</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Message (optionnel)</label>
+              <textarea rows="3" placeholder="Décrivez brièvement votre situation…"></textarea>
+            </div>
+
+            <div class="form-submit-row">
+              <p class="form-note"><i class="fa-solid fa-lock" style="color:var(--c-teal);"></i> Vos données sont protégées</p>
+              <button type="submit" class="btn-submit">
+                <i class="fa-regular fa-paper-plane"></i> Envoyer
+              </button>
+            </div>
+          </form>
+
+          <!-- Success message (hidden) -->
+          <div id="formSuccess" style="display:none;margin-top:20px;padding:16px;
+               background:var(--c-teal-pale);border-radius:12px;border:1px solid rgba(10,124,110,0.2);
+               color:var(--c-teal);font-size:0.9rem;display:none;align-items:center;gap:10px;">
+            <i class="fa-solid fa-circle-check"></i>
+            Message envoyé ! Nous vous contacterons bientôt.
+          </div>
+        </div>
+
+        <!-- Info side -->
+        <div class="contact-info-wrap" data-aos="fade-left">
+
+          <div class="contact-info-card">
+            <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="ci-label">Adresse</div>
+              <div class="ci-value">N171 Infassement, Tifassine</div>
+              <div class="ci-sub">Au niveau de pharmacie Errachidi, Taourirt</div>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="ci-icon"><i class="fa-solid fa-phone-volume"></i></div>
+            <div>
+              <div class="ci-label">Téléphone</div>
+              <div class="ci-value"><a href="tel:+212629433121" style="color:inherit;">+212 629 433 121</a></div>
+              <div class="ci-sub">Disponible 7j/7 — urgences incluses</div>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="ci-icon"><i class="fa-regular fa-envelope"></i></div>
+            <div>
+              <div class="ci-label">Email</div>
+              <div class="ci-value">
+                <a href="mailto:youness.khalfaoui@gmail.com" style="color:inherit;">youness.khalfaoui@gmail.com</a>
+              </div>
+              <div class="ci-sub">Réponse sous 24h</div>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="ci-icon"><i class="fa-brands fa-facebook-f"></i></div>
+            <div>
+              <div class="ci-label">Facebook</div>
+              <div class="ci-value">Cabinet Médical Dr. Khalfaoui</div>
+              <div class="ci-sub"><a href="#" style="color:var(--c-teal);">Suivez-nous sur Facebook</a></div>
+            </div>
+          </div>
+
+          <!-- Map -->
+          <div class="map-card">
+            <div class="map-placeholder">
+              <i class="fa-solid fa-map-location-dot"></i>
+              <p>N171 Infassement, Tifassine — Taourirt, Maroc<br>
+                <a href="https://maps.google.com/?q=Taourirt+Maroc" target="_blank"
+                   style="color:var(--c-teal);font-weight:600;margin-top:8px;display:inline-block;">
+                  Voir sur Google Maps →
+                </a>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+
+        <div>
+          <div class="footer-brand-icon"><i class="fa-solid fa-staff-snake"></i></div>
+          <div class="footer-brand-name">Dr. Khalfaoui Youness</div>
+          <div class="footer-brand-tagline">Médecin Généraliste · Taourirt</div>
+          <p class="footer-brand-desc">
+            Cabinet médical moderne à Taourirt, dédié à votre santé avec professionnalisme,
+            écoute et disponibilité permanente.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-btn" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="tel:+212629433121" class="footer-social-btn" aria-label="Phone">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+            <a href="mailto:youness.khalfaoui@gmail.com" class="footer-social-btn" aria-label="Email">
+              <i class="fa-regular fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="#hero">Accueil</a></li>
+            <li><a href="#services">Nos Services</a></li>
+            <li><a href="#hours">Horaires</a></li>
+            <li><a href="#philosophy">Notre Philosophie</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a href="#services">Consultation à domicile</a></li>
+            <li><a href="#services">Soins Infirmiers</a></li>
+            <li><a href="#services">Oxygénothérapie</a></li>
+            <li><a href="#services">Traitement PRP</a></li>
+            <li><a href="#services">Échographie 3D</a></li>
+            <li><a href="#services">Électrocardiogramme</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Cabinet Médical Dr. Khalfaoui Youness. Tous droits réservés.</p>
+        <div class="footer-legal">
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">Mentions légales</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <script>
+    /* -----------------------------------------------
+       LOADER
+    ----------------------------------------------- */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1000);
+    });
+
+    /* -----------------------------------------------
+       AOS INIT
+    ----------------------------------------------- */
+    AOS.init({
+      duration: 700,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60
+    });
+
+    /* -----------------------------------------------
+       NAVBAR SCROLL
+    ----------------------------------------------- */
+    const navbar = document.getElementById('navbar');
+    const scrollTopBtn = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+        scrollTopBtn.classList.add('visible');
+      } else {
+        navbar.classList.remove('scrolled');
+        scrollTopBtn.classList.remove('visible');
+      }
+
+      // Active nav link
+      const sections = ['hero','services','hours','philosophy','contact'];
+      let current = '';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 120) current = id;
+      });
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+
+    /* -----------------------------------------------
+       MOBILE MENU
+    ----------------------------------------------- */
+    function toggleMobile() {
+      const menu = document.getElementById('mobileMenu');
+      const ham  = document.getElementById('hamburger');
+      menu.classList.toggle('open');
+      ham.classList.toggle('open');
+    }
+    function closeMobile() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    }
+
+    /* -----------------------------------------------
+       ANIMATED COUNTERS
+    ----------------------------------------------- */
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const step = target / 40;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          el.textContent = target;
+          clearInterval(timer);
+        } else {
+          el.textContent = Math.floor(current);
+        }
+      }, 40);
+    }
+
+    // Trigger counters when hero is visible
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.counter').forEach(animateCounter);
+          counterObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+    const heroSection = document.getElementById('hero');
+    if (heroSection) counterObserver.observe(heroSection);
+
+    /* -----------------------------------------------
+       FORM SUBMIT (demo)
+    ----------------------------------------------- */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      const success = document.getElementById('formSuccess');
+
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Envoi...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        e.target.reset();
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Envoyé !';
+        btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+
+        success.style.display = 'flex';
+
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fa-regular fa-paper-plane"></i> Envoyer';
+          btn.style.background = '';
+          btn.disabled = false;
+          success.style.display = 'none';
+        }, 4000);
+      }, 1500);
+    }
+
+    /* -----------------------------------------------
+       SMOOTH SCROLL for nav links
+    ----------------------------------------------- */
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
